@@ -1,127 +1,683 @@
+/* =========================================================
+   BioWiki - style.css
+   Identidade visual: verde escuro + dourado/marrom
+   ========================================================= */
 
 :root {
-    --primary-green: #2d5a27;       /* Verde da barra de navegação e títulos */
-    --accent-brown: #8c6239;        /* Marrom para detalhes e bordas */
-    --light-bg: #fdfbf7;            /* Fundo limpo off-white (cor da página) */
-    --white: #ffffff;
+  --verde-escuro: #1f5c45;
+  --verde-escuro-2: #18483a;
+  --marrom-titulo: #8a5a22;
+  --marrom-claro: #a97c3f;
+  --bege-fundo: #f7f5f0;
+  --cinza-texto: #333333;
+  --branco: #ffffff;
 }
 
-/* Aplica a cor de fundo off-white em todo o corpo do site */
+* {
+  box-sizing: border-box;
+}
+
 body {
-    background-color: var(--light-bg);
+  font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+  color: var(--cinza-texto);
+  background-color: var(--branco);
+  margin: 0;
 }
 
-/* Customização da Navbar (Muda o fundo para o nosso Verde oficial) */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ---------- NAVBAR ---------- */
 .custom-navbar {
-    /* O '!important' força o Bootstrap a aceitar a nossa cor em vez da cor padrão dele */
-    background-color: var(--primary-green) !important;
+  background-color: var(--verde-escuro);
+  padding: 14px 0;
 }
 
-/* Define o tamanho, o peso (negrito) e a cor branca para o nome "Bio" na logo */
 .logo-text {
-    font-size: 1.6rem;
-    font-weight: 800;
-    color: var(--white) !important;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.6rem;
+  color: var(--branco) !important;
 }
 
-/* Muda a cor apenas da palavra "Wiki" na logo para um marrom/dourado claro */
+.logo-icon {
+  width: 34px;
+  height: 34px;
+  background-color: var(--marrom-claro);
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
 .logo-accent {
-    color: #c5a880; 
+  color: #d9f2c4;
 }
 
-/* Modifica as cores dos links do menu quando eles estão normais (branco com transparência) */
 .custom-navbar .nav-link {
-    color: rgba(255, 255, 255, 0.8) !important;
-    font-weight: 600;
+  color: rgba(255, 255, 255, 0.9) !important;
+  font-weight: 500;
 }
 
-/* Aplica o efeito visual quando passamos o mouse por cima do link (:hover) ou quando a página está selecionada (.active-custom) */
-.custom-navbar .nav-link:hover, .active-custom {
-    color: var(--white) !important;
-    border-bottom: 2px solid var(--accent-brown); /* Cria a barrinha marrom embaixo do link */
+.custom-navbar .nav-link:hover,
+.custom-navbar .nav-link.active-custom {
+  color: #ffffff !important;
+  text-decoration: underline;
 }
 
-/* --- Estilo da Seção de Curiosidades --- */
-
-/* Adiciona aquela borda grossa marrom de 6 pixels no topo do card principal */
-.border-top-brown {
-    border-top: 6px solid var(--accent-brown) !important;
+.navbar-search {
+  border-radius: 30px;
+  border: none;
+  padding: 8px 16px;
 }
 
-/* Estiliza o texto pequeno "VOCÊ SABIA?", deixando marrom, em negrito e com as letras mais afastadas */
-.badge-curiosity {
-    color: var(--accent-brown);
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    font-size: 0.9rem;
+/* ---------- TÍTULOS ---------- */
+.page-title {
+  color: var(--marrom-titulo);
+  font-weight: 800;
+  letter-spacing: 0.5px;
 }
 
-/* Classe utilitária para pintar textos importantes com o nosso Verde oficial */
 .text-success-custom {
-    color: var(--primary-green) !important;
+  color: var(--verde-escuro);
+  font-weight: 700;
 }
 
-/* Classe utilitária para pintar textos importantes com o nosso Marrom oficial */
 .text-brown-custom {
-    color: var(--accent-brown) !important;
+  color: var(--marrom-titulo);
 }
 
-/* Muda o fundo da caixa de 'Outras Curiosidades' para aquele cinza/bege bem clarinho */
+/* ---------- CARROSSEL DE CURIOSIDADES (index) ---------- */
+.curiosity-carousel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 0;
+}
+
+.curiosity-track {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  min-height: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.curiosity-photo {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.curiosity-photo img {
+  width: 100%;
+  height: 480px;
+  object-fit: cover;
+  display: block;
+}
+
+.curiosity-side {
+  position: absolute;
+  top: 10%;
+  bottom: 10%;
+  width: 220px;
+  border-radius: 14px;
+  overflow: hidden;
+  opacity: 0.55;
+  filter: brightness(0.6);
+  z-index: 0;
+}
+
+.curiosity-side img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.curiosity-side.left {
+  left: -90px;
+}
+
+.curiosity-side.right {
+  right: -90px;
+}
+
+.curiosity-card {
+  position: absolute;
+  left: 30px;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: var(--branco);
+  border-radius: 14px;
+  padding: 28px 26px;
+  width: 320px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  z-index: 2;
+}
+
+.curiosity-badge {
+  color: var(--verde-escuro);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.curiosity-card h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+  border-bottom: 3px dotted var(--verde-escuro);
+  padding-bottom: 14px;
+  display: inline-block;
+}
+
+.curiosity-card p {
+  font-size: 1rem;
+  margin: 0;
+  color: #222;
+}
+
+.carousel-arrow {
+  background-color: #2fae54;
+  border: none;
+  color: var(--branco);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  z-index: 3;
+  position: absolute;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+}
+
+.carousel-arrow.prev {
+  left: -20px;
+}
+
+.carousel-arrow.next {
+  right: -20px;
+}
+
+.carousel-arrow:hover {
+  background-color: #1f8a3d;
+}
+
+/* ---------- BLOCO ANIMAL EM DESTAQUE ---------- */
+.featured-animal {
+  border-radius: 18px;
+  overflow: hidden;
+  position: relative;
+  min-height: 320px;
+}
+
+.featured-animal img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+}
+
+/* ---------- CATEGORIAS ---------- */
+.category-card {
+  background-color: var(--bege-fundo);
+  border-radius: 16px;
+  overflow: hidden;
+  display: block;
+  height: 100%;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border: 1px solid #e6e1d6;
+}
+
+.category-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+}
+
+.category-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.category-card-body {
+  padding: 18px;
+}
+
+.category-card-body h3 {
+  color: var(--marrom-titulo);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.category-card-body p {
+  font-size: 0.92rem;
+  color: #555;
+  margin: 0;
+}
+
+/* ---------- LISTA DE ANIMAIS (ex: vida pré-histórica) ---------- */
+.animal-list-item {
+  background-color: var(--bege-fundo);
+  border-radius: 14px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+  transition: background-color 0.2s ease;
+}
+
+.animal-list-item:hover {
+  background-color: #efe9da;
+}
+
+.animal-list-item img {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--marrom-claro);
+}
+
+.animal-list-item .animal-name {
+  font-weight: 700;
+  color: var(--verde-escuro);
+  font-size: 1.1rem;
+}
+
+.animal-list-item .animal-desc {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+/* ---------- PÁGINA DE DETALHE DO ANIMAL ---------- */
+.classificacao-label {
+  color: var(--verde-escuro);
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0.5px;
+}
+
+.classificacao-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.classificacao-list li {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+.classificacao-list a {
+  text-decoration: underline;
+  color: var(--cinza-texto);
+}
+
+.animal-photo-box {
+  background-color: var(--marrom-claro);
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  min-height: 320px;
+}
+
+.animal-photo-box img {
+  max-width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+}
+
+.fossil-box {
+  background-color: var(--marrom-claro);
+  border-radius: 24px;
+  padding: 30px;
+}
+
+.fossil-box img {
+  width: 100%;
+  border-radius: 12px;
+}
+
+.badge-curiosity {
+  color: var(--verde-escuro);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+}
+
+.border-top-brown {
+  border-top: 6px solid var(--marrom-claro);
+}
+
 .custom-bg-light {
-    background-color: #f5f1e9 !important;
+  background-color: var(--bege-fundo);
 }
 
-/* --- Imagens dos Cards de Animais --- */
-.custom-card-img {
-    height: 180px;         /* Trava a altura de todas as fotos dos animais para ficarem iguais */
-    object-fit: cover;     /* Corta e encaixa as fotos de forma inteligente sem distorcer ou esticar */
-}
-
-/* --- Customização das Abas (Página de Categorias) --- */
-
-/* Estilo padrão dos botões das categorias (Mamíferos, Aves, etc.) */
-.custom-tabs .nav-link {
-    color: #546e7a;
-    font-weight: 600;
-    border: none;          /* Remove as bordinhas de caixa que o Bootstrap coloca por padrão */
-}
-
-/* Estilo de quando uma categoria está clicada/ativa (.active) */
-.custom-tabs .nav-link.active {
-    color: var(--primary-green) !important;
-    background: none;
-    border-bottom: 3px solid var(--accent-brown); /* Coloca a linha marrom indicando a aba ativa */
-}
-
-/* --- Card Interativo do Espinossauro --- */
-.custom-card-clickable {
-    cursor: pointer;       /* Faz o ponteiro do mouse virar a "mãozinha" de clique */
-    border: 1px dashed var(--accent-brown) !important; /* Deixa a bordinha do card tracejada em marrom */
-    transition: transform 0.2s ease; /* Faz o efeito de movimento durar 0.2 segundos de forma suave */
-}
-
-/* Quando o usuário passa o mouse em cima do card do Espinossauro, o card sobe 4 pixels (efeito flutuante) */
-.custom-card-clickable:hover {
-    transform: translateY(-4px);
-}
-
-/* Classe para pintar fundos de elementos com o Marrom oficial */
-.bg-brown {
-    background-color: var(--accent-brown) !important;
-}
-
-/* Classe para colocar bordas com o nosso Verde oficial */
-.border-success-custom {
-    border-color: var(--primary-green) !important;
-}
-
-/* --- Estilo Customizado do Rodapé --- */
+/* ---------- RODAPÉ ---------- */
 .footer-custom {
-    background-color: #212824 !important; /* Fundo grafite/escuro esverdeado */
-    border-top: 5px solid var(--accent-brown); /* Linha grossa marrom que separa o site do rodapé */
+  background-color: var(--verde-escuro-2);
 }
 
-/* Deixa os textos secundários do rodapé com uma cor cinza clara agradável para leitura */
 .text-muted-custom {
-    color: #94a3b8 !important;
+  color: rgba(255, 255, 255, 0.75) !important;
+}
+
+/* ---------- RESPONSIVO ---------- */
+@media (max-width: 768px) {
+  .curiosity-card {
+    position: relative;
+    left: 0;
+    top: 0;
+    transform: none;
+    width: 100%;
+    margin-top: -40px;
+  }
+
+  .curiosity-photo img {
+    height: 300px;
+  }
+
+  .curiosity-side {
+    display: none;
+  }
+
+  .carousel-arrow {
+    display: none;
+  }
+}
+
+/* ---------- BARRA DE PESQUISA (dropdown de resultados) ---------- */
+.search-results-box {
+  position: absolute;
+  top: 110%;
+  right: 0;
+  width: 320px;
+  max-height: 360px;
+  overflow-y: auto;
+  background-color: var(--branco);
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+  z-index: 50;
+  padding: 8px;
+}
+
+.search-result-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: var(--cinza-texto);
+}
+
+.search-result-item:hover {
+  background-color: var(--bege-fundo);
+}
+
+.search-result-item img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.search-result-nome {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--verde-escuro);
+}
+
+.search-result-categoria {
+  font-size: 0.78rem;
+  color: #777;
+}
+
+.search-result-empty {
+  padding: 14px;
+  font-size: 0.9rem;
+  color: #777;
+  text-align: center;
+}
+
+/* =========================================================
+   ACESSIBILIDADE - botão flutuante, painel, modo escuro e fontes
+   ========================================================= */
+
+.acc-button {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--verde-escuro);
+  color: #fff;
+  border: none;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+  cursor: pointer;
+}
+
+.acc-button:hover {
+  background-color: var(--verde-escuro-2);
+}
+
+.acc-panel {
+  position: fixed;
+  bottom: 90px;
+  right: 24px;
+  width: 280px;
+  background-color: #fff;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+  padding: 18px;
+  z-index: 1000;
+}
+
+.acc-panel h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--marrom-titulo);
+  margin-bottom: 14px;
+}
+
+.acc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.acc-row span {
+  font-size: 0.92rem;
+  color: var(--cinza-texto);
+}
+
+.acc-btn-group {
+  display: flex;
+  gap: 6px;
+}
+
+.acc-mini-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background-color: #f4f2ec;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.acc-mini-btn:hover {
+  background-color: #e6e1d6;
+}
+
+.acc-toggle-switch {
+  position: relative;
+  width: 46px;
+  height: 24px;
+  border-radius: 14px;
+  background-color: #ccc;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.acc-toggle-switch.active {
+  background-color: var(--verde-escuro);
+}
+
+.acc-toggle-switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: #fff;
+  transition: left 0.2s;
+}
+
+.acc-toggle-switch.active::after {
+  left: 25px;
+}
+
+.acc-reset-btn {
+  width: 100%;
+  margin-top: 6px;
+  padding: 8px;
+  border-radius: 8px;
+  border: none;
+  background-color: var(--bege-fundo);
+  color: var(--cinza-texto);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.acc-reset-btn:hover {
+  background-color: #e6e1d6;
+}
+
+/* ---------- MODO ESCURO ---------- */
+body.modo-escuro {
+  background-color: #14181a;
+  color: #e8e8e8;
+}
+
+body.modo-escuro .custom-navbar {
+  background-color: #0f2d23;
+}
+
+body.modo-escuro .page-title {
+  color: #e0b673;
+}
+
+body.modo-escuro .text-success-custom {
+  color: #6fd18c;
+}
+
+body.modo-escuro .custom-bg-light,
+body.modo-escuro .category-card,
+body.modo-escuro .animal-list-item,
+body.modo-escuro .acc-panel,
+body.modo-escuro .curiosity-card,
+body.modo-escuro .login-box {
+  background-color: #1f2528;
+  color: #e8e8e8;
+}
+
+body.modo-escuro .footer-custom {
+  background-color: #0b1f18;
+}
+
+body.modo-escuro .classificacao-list a,
+body.modo-escuro p,
+body.modo-escuro li {
+  color: #d8d8d8;
+}
+
+body.modo-escuro .acc-mini-btn {
+  background-color: #2a2f33;
+  border-color: #444;
+  color: #fff;
+}
+
+body.modo-escuro .acc-reset-btn {
+  background-color: #2a2f33;
+  color: #fff;
+}
+
+/* ---------- TAMANHOS DE FONTE ---------- */
+body.fonte-grande {
+  font-size: 1.15em;
+}
+
+body.fonte-extra-grande {
+  font-size: 1.3em;
+}
+
+/* ---------- PÁGINA DE LOGIN ---------- */
+.login-wrapper {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-box {
+  background-color: var(--bege-fundo);
+  border-radius: 18px;
+  padding: 40px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
+}
+
+.login-box h1 {
+  color: var(--marrom-titulo);
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.login-box .form-label {
+  font-weight: 600;
+  color: var(--verde-escuro);
+}
+
+.btn-login {
+  background-color: var(--verde-escuro);
+  border: none;
+  color: #fff;
+  font-weight: 700;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.btn-login:hover {
+  background-color: var(--verde-escuro-2);
+  color: #fff;
 }

@@ -1,40 +1,108 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aves | BioWiki</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BioWiki | Aves</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-        <div class="nav-container">
-            <div class="logo">Bio<span>Wiki</span></div>
-            <nav><ul><li><a href="index.html" class="nav-link">Voltar ao Início</a></li></ul></nav>
-        </div>
-    </header>
 
-    <main class="main-content">
-        <section class="internal-category-section">
-            <a href="index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Voltar</a>
-            <h2>Categoria: Aves</h2>
-            
-            <div class="animals-grid">
-                <div class="animal-card">
-                    <img src="src/Água.webp" alt="Imagem de Águia">
-                    <div class="card-info"><h3>Águia</h3></div>
-                </div>
-                <div class="animal-card">
-                    <img src="src/Arara.webp" alt="Imagem de Arara">
-                    <div class="card-info"><h3>Arara</h3></div>
-                </div>
-                <div class="animal-card">
-                    <img src="src/Coruja.webp" alt="Imagem de Coruja">
-                    <div class="card-info"><h3>Coruja</h3></div>
-                </div>
-            </div>
-        </section>
-    </main>
+  <header class="navbar navbar-expand-lg sticky-top custom-navbar">
+    <div class="container">
+      <a class="navbar-brand logo-text" href="index.html">
+        <span class="logo-icon">🦴</span>
+        Bio<span class="logo-accent">Wiki</span>
+      </a>
+
+      <div class="navbar-nav ms-auto gap-3 align-items-center">
+        <a class="nav-link" href="index.html">Início</a>
+        <a class="nav-link active-custom" href="categorias.html">Categorias</a>
+        <a class="nav-link" href="index.html#curiosidades">Curiosidade</a>
+        <a class="nav-link" href="contato.html">Contato</a>
+        <a class="nav-link" href="#sobre">Sobre</a>
+        <div class="position-relative">
+          <input id="search-input" class="navbar-search d-none d-md-block" type="search" placeholder="Buscar animal..." autocomplete="off">
+          <div id="search-results" class="search-results-box d-none"></div>
+        </div>
+        <a class="nav-link" href="login.html">Login</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container my-5">
+
+    <p class="mb-1">
+      <a href="categorias.html" class="text-success-custom">&#8592; Voltar para categorias</a>
+    </p>
+
+    <h1 class="page-title mb-2">Aves</h1>
+    <p class="fs-5 text-muted mb-4">Espécies que voam, cantam e encantam pelo mundo todo.</p>
+
+    <div class="featured-animal mb-5">
+      <img src="https://images.unsplash.com/photo-1452570053594-1b985d6ea890?w=1200&q=80" alt="Aves">
+    </div>
+
+    <section>
+      <a href="coruja.html" class="text-decoration-none">
+        <div class="animal-list-item">
+          <img src="src/coruja.jpg" alt="Coruja">
+          <div>
+            <div class="animal-name">Coruja</div>
+            <div class="animal-desc">Ave noturna conhecida por sua audição e visão excepcionais.</div>
+          </div>
+        </div>
+      </a>
+
+      <a href="aguia.html" class="text-decoration-none">
+        <div class="animal-list-item">
+          <img src="src/aguia.jpg" alt="Águia">
+          <div>
+            <div class="animal-name">Águia</div>
+            <div class="animal-desc">Ave de rapina conhecida por sua visão apurada e voo poderoso.</div>
+          </div>
+        </div>
+      </a>
+
+      <a href="tucano.html" class="text-decoration-none">
+        <div class="animal-list-item">
+          <img src="src/tucano1.jpg" alt="Tucano">
+          <div>
+            <div class="animal-name">Tucano</div>
+            <div class="animal-desc">Ave tropical famosa pelo bico grande e colorido.</div>
+          </div>
+        </div>
+      </a>
+    </section>
+
+  </main>
+
+  <footer id="sobre" class="footer-custom text-white pt-5 pb-4 mt-5">
+    <div class="container text-center text-md-start">
+      <div class="row">
+        <div class="col-md-8 mb-4">
+          <h3 class="mb-3">BioWiki</h3>
+          <p class="text-muted-custom">
+            BioWiki, uma enciclopédia digital dedicada ao mundo animal.
+          </p>
+          <p class="mb-1 text-muted-custom">Email: gabiten7@gmail.com</p>
+          <p class="text-muted-custom">Phone: +55 (61) 9 9913-0708</p>
+        </div>
+
+        <div class="col-md-4 text-md-end text-muted-custom">
+          <p class="mb-1 fw-bold text-white">Desenvolvido por Gabriela Oliveira Bittencourt</p>
+          <p class="mb-0">Projeto de Desenvolvimento de Interfaces</p>
+          <p class="mt-3 mb-0 small">2026 BioWiki. Todos os direitos reservados.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="search-data.js"></script>
+  <script src="search.js"></script>
+  <script src="accessibility.js"></script>
 </body>
 </html>
